@@ -1,24 +1,15 @@
 // Decorative backend code shown faintly behind the hero, in the spirit of the projects below
-const HERO_CODE = `// secrets.service.js
-import { decrypt } from "./crypto.js";
-import { audit } from "./audit.js";
+const HERO_CODE = `// bookings.service.js
+export async function bookSession({ clientId, therapistId, startsAt }) {
+  const plan = await subscriptions.active(clientId);
+  if (!plan) throw new PaymentRequiredError("no active plan");
 
-export async function issueSecret({ tenantId, jobId, secretId }) {
-  const job = await jobs.findOne({ id: jobId, tenantId });
-  if (!job) throw new NotFoundError("job");
+  const taken = await sessions.exists({ therapistId, startsAt });
+  if (taken) throw new ConflictError("that slot is no longer free");
 
-  const secret = await vault.get(tenantId, secretId);
-  if (!secret.allowedJobs.includes(job.type)) {
-    await audit.denied({ tenantId, jobId, secretId });
-    throw new ForbiddenError("secret is not scoped to this job");
-  }
-
-  if (secret.expiresAt < Date.now()) {
-    await rotate(secret);
-  }
-
-  await audit.issued({ tenantId, jobId, secretId });
-  return { value: decrypt(secret.cipher), ttl: 300 };
+  const session = await sessions.create({ clientId, therapistId, startsAt });
+  io.to(therapistId).emit("session:booked", session.id);
+  return session;
 }
 
 // payments.routes.js

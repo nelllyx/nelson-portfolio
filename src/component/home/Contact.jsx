@@ -6,7 +6,7 @@ const Contact = () => {
             <div className="wrap">
                 <h2 id="contact-title" className="contact-title">Let’s talk</h2>
                 <p className="contact-text">
-                    Hiring, or need something built? Email is the quickest way to reach me.
+                    Hiring for a backend role, or need something built? Email is the quickest way to reach me.
                 </p>
                 <a href={`mailto:${EMAIL}`} className="button button-primary contact-email">{EMAIL}</a>
                 <ul className="contact-links">

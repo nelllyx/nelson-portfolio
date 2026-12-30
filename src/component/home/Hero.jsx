@@ -4,6 +4,7 @@ import { CV_URL, EMAIL } from "./links";
 
 const navLinks = [
     { href: "#work", label: "Work" },
+    { href: "#about", label: "About" },
     { href: "#experience", label: "Experience" },
     { href: "#contact", label: "Contact" },
 ];
@@ -44,7 +45,7 @@ const Hero = ({ introDone }) => {
                         <span>Behind</span> <span>the screen</span>
                     </h1>
                     <p className="hero-lede">
-                        I’m Nelson, a backend software engineer in Lagos. I build the secure systems that apps quietly depend on, in Node.js and Java.
+                        I’m Nelson Akewe, a software engineer in Lagos. I build the secure, reliable systems that apps quietly depend on, in Node.js and Java, from product features to the platform underneath, including authentication and access.
                     </p>
                     <div className="hero-actions">
                         <a href="#work" className="button button-primary">See my work</a>

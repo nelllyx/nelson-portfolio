@@ -3,10 +3,16 @@ import { motion } from "framer-motion";
 
 const projects = [
     {
-        title: "Keeping customer secrets safe",
-        slug: "secrets-service",
-        details: ["Hayrok, 2026 to present", "Multi-tenant security service"],
-        description: "Security scans need customers’ passwords and keys to run. I designed and built the service that stores them, hands each one only to the job that needs it, and keeps every customer’s data apart. It also handles rotation, expiry and unused secrets.",
+        title: "Hayrok’s security platform",
+        slug: "hayrok-platform",
+        details: ["Hayrok, 2026 to present", "Platform team"],
+        description: "Hayrok helps companies find, test and rank their security weak spots. On the platform team, I was solely responsible for:",
+        points: [
+            "Automating how customers are set up on the platform, and closed down when they leave",
+            "Laying the groundwork for stronger separation between customers’ data",
+            "Shaping the rules for how customers’ sensitive credentials are stored and kept up to date",
+            "Rebuilding how people sign in and what they can access, so access changes take effect straight away",
+        ],
     },
     {
         title: "HR and payroll for C&I Leasing",
@@ -45,6 +51,7 @@ const projects = [
         details: ["Frontend project", "React, Vite, Tailwind CSS"],
         description: "The website for an on-demand shuttle service in Lagos: shared routes across the mainland and islands, a route finder that shows the fare before you board, and sign-up, login and pricing pages.",
         links: [
+            { label: "Live site", href: "https://danfoxpress.vercel.app" },
             { label: "Code", href: "https://github.com/nelllyx/DanfoXpress" },
         ],
     },
@@ -117,7 +124,16 @@ const Work = () => {
                                                 </ul>
                                             )}
                                         </div>
-                                        <p className="project-description">{project.description}</p>
+                                        <div className="project-description">
+                                            <p>{project.description}</p>
+                                            {project.points && (
+                                                <ul className="project-points">
+                                                    {project.points.map((point) => (
+                                                        <li key={point}>{point}</li>
+                                                    ))}
+                                                </ul>
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
                             </li>

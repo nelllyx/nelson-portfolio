@@ -3,6 +3,7 @@ import "./home.css";
 import Preloader from "./Preloader";
 import Hero from "./Hero";
 import Work from "./Work";
+import About from "./About";
 import Experience from "./Experience";
 import Contact from "./Contact";
 import { EMAIL } from "./links";
@@ -56,6 +57,7 @@ const Home = () => {
                 <Hero introDone={!showPreloader} />
                 <main>
                     <Work />
+                    <About />
                     <Experience />
                 </main>
                 <Contact />

@@ -2,7 +2,7 @@ const roles = [
     {
         date: "January 2026 to present",
         company: "Hayrok",
-        description: "Platform and security: access control, MFA, trial provisioning and automated scans in GitLab pipelines.",
+        description: "Joined as an intern, was promoted to backend engineer, and now lead the platform team’s work on authentication and access.",
     },
     {
         date: "March to June 2025",
@@ -24,7 +24,7 @@ const education = [
 
 const tools = [
     { label: "Build with", items: "Node.js, Java, Spring Boot, Express, Python, Django, React" },
-    { label: "Secure with", items: "Auth0, OAuth 2.0, JWT, mTLS, OPA, AWS KMS and Secrets Manager" },
+    { label: "Secure with", items: "OAuth 2.0, JWT, encryption and key management" },
     { label: "Run on", items: "PostgreSQL, MySQL, MongoDB, Docker, Jenkins, Kafka, Apache Pulsar" },
 ];
 
